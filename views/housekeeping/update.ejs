@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sidebar styles */
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            position: fixed;
+            width: 250px;
+            left: 0;
+            top: 0;
+            padding-top: 20px;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            margin: 5px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        .user-info {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        .user-info .role-badge {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        .update-card {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .update-card .card-header {
+            border-radius: 15px 15px 0 0;
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+        }
+        .action-btn {
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+        .feedback-card {
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <!-- User Info Section -->
+        <div class="user-info text-center">
+            <i class="fas fa-user-circle fa-3x mb-2"></i>
+            <h5><%= user.username %></h5>
+            <span class="role-badge">Housekeeping</span>
+        </div>
+        
+        <!-- Navigation Links -->
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="/housekeeping/dashboard">
+                    <i class="fas fa-tachometer-alt"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/housekeeping/tasks">
+                    <i class="fas fa-tasks"></i>All Tasks
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/dashboard">
+                    <i class="fas fa-th-large"></i>Room Dashboard
+                </a>
+            </li>
+            <li class="nav-item mt-4">
+                <a class="nav-link text-danger" href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-edit me-2"></i>Update Room <%= room.id %></h2>
+            <a href="/housekeeping/dashboard" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+        
+        <!-- Display messages -->
+        <% if (error) { %>
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-circle me-2"></i><%= error %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        
+        <% if (success) { %>
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle me-2"></i><%= success %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% } %>
+        
+        <div class="row">
+            <!-- Room Info -->
+            <div class="col-md-4 mb-4">
+                <div class="card update-card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-bed me-2"></i>Room Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2">
+                            <strong>Room Number:</strong> <%= room.id %>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Type:</strong> <span class="badge bg-info"><%= room.type %></span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Status:</strong>
+                            <% 
+                                let statusClass = '';
+                                switch(room.status) {
+                                    case 'available':
+                                        statusClass = 'bg-success';
+                                        break;
+                                    case 'occupied':
+                                        statusClass = 'bg-primary';
+                                        break;
+                                    case 'needs-cleaning':
+                                        statusClass = 'bg-danger';
+                                        break;
+                                    case 'being-cleaned':
+                                        statusClass = 'bg-warning';
+                                        break;
+                                    default:
+                                        statusClass = 'bg-secondary';
+                                }
+                            %>
+                            <span class="badge <%= statusClass %>">
+                                <%= room.status.replace('-', ' ') %>
+                            </span>
+                        </p>
+                        <p class="mb-0">
+                            <strong>Average Rating:</strong>
+                            <div class="text-warning">
+                                <% for (let i = 1; i <= 5; i++) { %>
+                                    <% if (i <= Math.round(room.averageRating)) { %>
+                                        <i class="fas fa-star"></i>
+                                    <% } else { %>
+                                        <i class="far fa-star"></i>
+                                    <% } %>
+                                <% } %>
+                                <span class="text-dark"><%= room.averageRating %></span>
+                            </div>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Task Info & Actions -->
+            <div class="col-md-8 mb-4">
+                <div class="card update-card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Task & Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <% if (task) { %>
+                            <!-- Task Details -->
+                            <div class="mb-4">
+                                <h6>Current Task</h6>
+                                <p class="mb-2">
+                                    <strong>Status:</strong>
+                                    <span class="badge 
+                                        <% if (task.status === 'pending') { %>bg-danger<% } else if (task.status === 'in-progress') { %>bg-warning<% } else { %>bg-success<% } %>">
+                                        <%= task.status.replace('-', ' ') %>
+                                    </span>
+                                </p>
+                                <% if (task.guestRating) { %>
+                                    <p class="mb-2">
+                                        <strong>Guest Rating:</strong>
+                                        <span class="text-warning">
+                                            <% for (let i = 1; i <= 5; i++) { %>
+                                                <i class="<%= i <= task.guestRating ? 'fas' : 'far' %> fa-star"></i>
+                                            <% } %>
+                                        </span>
+                                    </p>
+                                <% } %>
+                                <% if (task.guestNotes) { %>
+                                    <p class="mb-0">
+                                        <strong>Notes:</strong> <%= task.guestNotes %>
+                                    </p>
+                                <% } %>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <form action="/housekeeping/update/<%= room.id %>" method="POST">
+                                <h6 class="mb-3">Actions</h6>
+                                
+                                <% if (task.status === 'pending') { %>
+                                    <!-- Start Cleaning Button -->
+                                    <button type="submit" name="action" value="start" 
+                                            class="btn btn-warning action-btn mb-2 me-2">
+                                        <i class="fas fa-play me-2"></i>Start Cleaning
+                                    </button>
+                                <% } %>
+                                
+                                <% if (task.status === 'in-progress') { %>
+                                    <!-- Complete Cleaning Button -->
+                                    <div class="mb-3">
+                                        <label for="notes" class="form-label">Completion Notes (optional)</label>
+                                        <textarea class="form-control" id="notes" name="notes" rows="2"
+                                                  placeholder="Any notes about the cleaning..."></textarea>
+                                    </div>
+                                    <div class="form-check mb-3">
+                                        <input class="form-check-input" type="checkbox" name="issueFixed" id="issueFixed">
+                                        <label class="form-check-label" for="issueFixed">
+                                            Issue has been fixed
+                                        </label>
+                                    </div>
+                                    <button type="submit" name="action" value="complete" 
+                                            class="btn btn-success action-btn mb-2 me-2">
+                                        <i class="fas fa-check me-2"></i>Mark as Cleaned
+                                    </button>
+                                <% } %>
+                                
+                                <!-- Report Issue Button -->
+                                <button type="submit" name="action" value="report-issue" 
+                                        class="btn btn-outline-danger action-btn mb-2">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Report Issue
+                                </button>
+                            </form>
+                        <% } else { %>
+                            <div class="text-center py-4">
+                                <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                                <h5 class="text-success">No Active Task</h5>
+                                <p class="text-muted">This room has no pending cleaning task.</p>
+                            </div>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Feedback -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card update-card">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="fas fa-comments me-2"></i>Recent Guest Feedback</h5>
+                    </div>
+                    <div class="card-body">
+                        <% if (feedback.length > 0) { %>
+                            <% feedback.forEach(fb => { %>
+                                <div class="card feedback-card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start">
+                                            <div>
+                                                <h6 class="mb-1"><%= fb.guestName %></h6>
+                                                <small class="text-muted"><%= fb.date %></small>
+                                            </div>
+                                            <div class="text-warning">
+                                                <% for (let i = 1; i <= 5; i++) { %>
+                                                    <i class="<%= i <= fb.rating ? 'fas' : 'far' %> fa-star"></i>
+                                                <% } %>
+                                            </div>
+                                        </div>
+                                        <p class="mb-0 mt-2"><%= fb.comments || 'No comments' %></p>
+                                    </div>
+                                </div>
+                            <% }) %>
+                        <% } else { %>
+                            <p class="text-muted text-center mb-0">No feedback available for this room.</p>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

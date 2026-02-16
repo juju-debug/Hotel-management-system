@@ -1,0 +1,36 @@
+{
+  "feedback": [
+    {
+      "id": 1,
+      "roomId": 101,
+      "guestName": "John Doe",
+      "rating": 5,
+      "comments": "Everything was perfect!",
+      "date": "2026-02-04"
+    },
+    {
+      "id": 2,
+      "roomId": 102,
+      "guestName": "Jane Smith",
+      "rating": 4,
+      "comments": "Great room, minor dust on shelves",
+      "date": "2026-02-05"
+    },
+    {
+      "id": 3,
+      "roomId": 103,
+      "guestName": "Bob Johnson",
+      "rating": 3,
+      "comments": "AC not working properly",
+      "date": "2026-02-06"
+    },
+    {
+      "id": 4,
+      "roomId": 101,
+      "guestName": "Alvin Mbugua Muchai",
+      "rating": 4,
+      "comments": "great",
+      "date": "2026-02-16"
+    }
+  ]
+}

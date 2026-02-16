@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Sidebar styles */
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            position: fixed;
+            width: 250px;
+            left: 0;
+            top: 0;
+            padding-top: 20px;
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            margin: 5px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        .user-info {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+        .user-info .role-badge {
+            background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+        }
+        .task-table {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .task-table thead {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+        }
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .status-pending { background: #f8d7da; color: #721c24; }
+        .status-in-progress { background: #fff3cd; color: #856404; }
+        .status-completed { background: #d4edda; color: #155724; }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <!-- User Info Section -->
+        <div class="user-info text-center">
+            <i class="fas fa-user-circle fa-3x mb-2"></i>
+            <h5><%= user.username %></h5>
+            <span class="role-badge">Housekeeping</span>
+        </div>
+        
+        <!-- Navigation Links -->
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link" href="/housekeeping/dashboard">
+                    <i class="fas fa-tachometer-alt"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="/housekeeping/tasks">
+                    <i class="fas fa-tasks"></i>All Tasks
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/dashboard">
+                    <i class="fas fa-th-large"></i>Room Dashboard
+                </a>
+            </li>
+            <li class="nav-item mt-4">
+                <a class="nav-link text-danger" href="/logout">
+                    <i class="fas fa-sign-out-alt"></i>Logout
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="fas fa-tasks me-2"></i>All Cleaning Tasks</h2>
+            <a href="/housekeeping/dashboard" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+            </a>
+        </div>
+        
+        <!-- Tasks Table -->
+        <div class="card task-table">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="fas fa-list me-2"></i>Task List</h5>
+            </div>
+            <div class="card-body p-0">
+                <% if (tasks.length > 0) { %>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Room</th>
+                                    <th>Status</th>
+                                    <th>Guest Rating</th>
+                                    <th>Notes</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% tasks.forEach(task => {
+                                    let statusClass = '';
+                                    switch(task.status) {
+                                        case 'pending':
+                                            statusClass = 'status-pending';
+                                            break;
+                                        case 'in-progress':
+                                            statusClass = 'status-in-progress';
+                                            break;
+                                        case 'completed':
+                                            statusClass = 'status-completed';
+                                            break;
+                                    }
+                                %>
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-bed me-1"></i>Room <%= task.roomId %>
+                                            </span>
+                                            <% if (task.room && task.room.type) { %>
+                                                <span class="badge bg-info ms-1"><%= task.room.type %></span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <span class="status-badge <%= statusClass %>">
+                                                <%= task.status.replace('-', ' ') %>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <% if (task.guestRating) { %>
+                                                <div class="text-warning">
+                                                    <% for (let i = 1; i <= 5; i++) { %>
+                                                        <% if (i <= task.guestRating) { %>
+                                                            <i class="fas fa-star"></i>
+                                                        <% } else { %>
+                                                            <i class="far fa-star"></i>
+                                                        <% } %>
+                                                    <% } %>
+                                                </div>
+                                            <% } else { %>
+                                                <span class="text-muted">-</span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <% if (task.guestNotes) { %>
+                                                <span class="text-truncate d-inline-block" style="max-width: 200px;" 
+                                                      title="<%= task.guestNotes %>">
+                                                    <%= task.guestNotes %>
+                                                </span>
+                                            <% } else { %>
+                                                <span class="text-muted">-</span>
+                                            <% } %>
+                                        </td>
+                                        <td><%= task.createdAt %></td>
+                                        <td>
+                                            <% if (task.status !== 'completed') { %>
+                                                <a href="/housekeeping/update/<%= task.roomId %>" 
+                                                   class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-edit me-1"></i>Update
+                                                </a>
+                                            <% } else { %>
+                                                <span class="text-success">
+                                                    <i class="fas fa-check-circle me-1"></i>Done
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } else { %>
+                    <div class="text-center py-5">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No tasks found</h5>
+                        <p class="text-muted">There are no cleaning tasks at the moment.</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "rooms": [
+    {
+      "id": 101,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.5,
+      "type": "Standard"
+    },
+    {
+      "id": 102,
+      "status": "needs-cleaning",
+      "currentGuest": null,
+      "averageRating": 4.2,
+      "type": "Standard"
+    },
+    {
+      "id": 103,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.8,
+      "type": "Deluxe"
+    },
+    {
+      "id": 104,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 3.9,
+      "type": "Standard"
+    },
+    {
+      "id": 105,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.1,
+      "type": "Deluxe"
+    },
+    {
+      "id": 106,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.6,
+      "type": "Suite"
+    },
+    {
+      "id": 107,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.3,
+      "type": "Standard"
+    },
+    {
+      "id": 108,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4,
+      "type": "Deluxe"
+    },
+    {
+      "id": 109,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.7,
+      "type": "Suite"
+    },
+    {
+      "id": 110,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 3.8,
+      "type": "Standard"
+    },
+    {
+      "id": 111,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.4,
+      "type": "Deluxe"
+    },
+    {
+      "id": 112,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.2,
+      "type": "Standard"
+    },
+    {
+      "id": 113,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.9,
+      "type": "Suite"
+    },
+    {
+      "id": 114,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4,
+      "type": "Standard"
+    },
+    {
+      "id": 115,
+      "status": "available",
+      "currentGuest": null,
+      "averageRating": 4.5,
+      "type": "Deluxe"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "id": 1,
+      "roomId": 101,
+      "status": "completed",
+      "guestRating": 4,
+      "guestNotes": "AC making noise",
+      "createdAt": "2026-02-04",
+      "completedAt": "2026-02-16"
+    },
+    {
+      "id": 2,
+      "roomId": 103,
+      "status": "in-progress",
+      "guestRating": 5,
+      "guestNotes": "Everything perfect",
+      "createdAt": "2026-02-05",
+      "completedAt": null
+    },
+    {
+      "id": 3,
+      "roomId": 101,
+      "status": "pending",
+      "guestRating": 4,
+      "guestNotes": "great",
+      "createdAt": "2026-02-16",
+      "completedAt": null
+    },
+    {
+      "id": 4,
+      "roomId": 102,
+      "status": "pending",
+      "priority": "normal",
+      "guestRating": null,
+      "guestNotes": "Cleaning requested by receptionist",
+      "createdAt": "2026-02-16",
+      "completedAt": null
+    }
+  ]
+}
