@@ -36,7 +36,7 @@ const PORT = process.env.PORT || 3000;
 
 // Serve static files from the 'public' directory
 // This allows CSS, JS, and images to be accessed by the client
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static('public'));
 
 // Parse URL-encoded bodies (form data)
 // This is needed for handling form submissions

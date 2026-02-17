@@ -1,6 +1,6 @@
 {
   "users": [
-    {"id": 1, "username": "receptionist", "password": "pass123", "role": "receptionist"},
-    {"id": 2, "username": "housekeeping", "password": "pass123", "role": "housekeeping"}
+    {"id": 1, "username": "receptionist", "password": "1234", "role": "receptionist"},
+    {"id": 2, "username": "housekeeping", "password": "123", "role": "housekeeping"}
   ]
 }

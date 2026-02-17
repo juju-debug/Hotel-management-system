@@ -37,8 +37,13 @@
     },
     {
       "id": 106,
-      "status": "available",
-      "currentGuest": null,
+      "status": "occupied",
+      "currentGuest": {
+        "name": "Alvin Orina",
+        "phone": "011234556",
+        "email": "aorina@gmail.com",
+        "checkInDate": "2026-02-17"
+      },
       "averageRating": 4.6,
       "type": "Suite"
     },

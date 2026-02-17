@@ -1,0 +1,93 @@
+:root {
+    --primary: #4f46e5;      /* Indigo */
+    --secondary: #0f172a;    /* Dark navy */
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #06b6d4;
+    --light-bg: #f8fafc;
+}
+body {
+    font-family: "Poppins", Arial, sans-serif;
+}
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+
+.btn-primary:hover {
+    background-color: #4338ca !important;
+}
+
+/* Backgrounds */
+.bg-primary {
+    background-color: var(--primary) !important;
+}
+
+.bg-dark {
+    background-color: var(--secondary) !important;
+}
+
+/* Text */
+.text-primary {
+    color: var(--primary) !important;
+}
+
+/* Cards */
+.card {
+    border-radius: 12px;
+    border: none;
+}
+
+/* Page background */
+body {
+    background-color: var(--light-bg);
+}
+.sidebar {
+    min-height: 100vh;
+    background: var(--secondary);
+    color: white;
+    position: fixed;
+    width: 250px;
+    padding-top: 20px;
+}
+
+.sidebar .nav-link {
+    color: rgba(255,255,255,0.7);
+    margin: 5px 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.sidebar .nav-link.active {
+    background: var(--primary);
+}
+.stat-card {
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+}
+
+.task-card {
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.task-card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.main-content {
+    margin-left: 250px;
+    padding: 25px;
+    background: var(--light-bg);
+}
