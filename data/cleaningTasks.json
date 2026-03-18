@@ -30,11 +30,20 @@
     {
       "id": 4,
       "roomId": 102,
-      "status": "pending",
+      "status": "in-progress",
       "priority": "normal",
       "guestRating": null,
       "guestNotes": "Cleaning requested by receptionist",
       "createdAt": "2026-02-16",
+      "completedAt": null
+    },
+    {
+      "id": 5,
+      "roomId": 106,
+      "status": "pending",
+      "guestRating": 3,
+      "guestNotes": "Clean under bed",
+      "createdAt": "2026-02-17",
       "completedAt": null
     }
   ]

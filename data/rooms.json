@@ -9,7 +9,7 @@
     },
     {
       "id": 102,
-      "status": "needs-cleaning",
+      "status": "being-cleaned",
       "currentGuest": null,
       "averageRating": 4.2,
       "type": "Standard"
@@ -37,14 +37,9 @@
     },
     {
       "id": 106,
-      "status": "occupied",
-      "currentGuest": {
-        "name": "Alvin Orina",
-        "phone": "011234556",
-        "email": "aorina@gmail.com",
-        "checkInDate": "2026-02-17"
-      },
-      "averageRating": 4.6,
+      "status": "needs-cleaning",
+      "currentGuest": null,
+      "averageRating": 3,
       "type": "Suite"
     },
     {
